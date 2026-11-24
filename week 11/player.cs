@@ -8,6 +8,9 @@ public class Player : MonoBehaviour
     public AudioSource audioSource;
     public AudioClip coinSound;
 
+    public AudioClip powerUp;
+    public AudioClip powerDown;
+
 
 
     private float playerSpeed;
@@ -32,11 +35,17 @@ public class Player : MonoBehaviour
 
     public void ActivateShield()
     {
-        
-    
+
+
         shieldTimer = 0f;
-        hasShield = true;
+        
         shieldVisual.SetActive(true);
+        hasShield = true;
+        audioSource.PlayOneShot(powerUp);
+
+
+        
+        
 
     }
 
@@ -79,15 +88,19 @@ public class Player : MonoBehaviour
 
     void Update()
     {
-        //This function is called every frame; 60 frames/second
         Movement();
         Shooting();
-        shieldTimer += Time.deltaTime;
-
-        if (shieldTimer >= 8f)
+        // calls function 60 times per second 
+        if (hasShield)
         {
-            hasShield = false;
-            shieldVisual.SetActive(false);
+            shieldTimer += Time.deltaTime;
+
+            if (shieldTimer >= 8f)
+            {
+                hasShield = false;
+                shieldVisual.SetActive(false);
+                audioSource.PlayOneShot(powerDown);
+            }
         }
     }
 
