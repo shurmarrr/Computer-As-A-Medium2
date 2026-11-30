@@ -49,21 +49,6 @@ public class Player : MonoBehaviour
 
     }
 
-  
-
-    //Updates text in UI when score is added
-    public class CoinScore : MonoBehaviour
-    {
-        public TextMeshProUGUI scoreText;
-
-        private int score = 0;
-
-        public void CollectCoin()
-        {
-            score++;
-            scoreText.text = "Score: " + score;
-        }
-    }
     //Updates Score in UI when player collides with coin
     private void OnTriggerEnter2D(Collider2D other)
     {
