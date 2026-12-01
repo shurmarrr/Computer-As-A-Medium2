@@ -1,4 +1,3 @@
-//Adding Enemy 3 to GameManager Code
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -13,8 +12,10 @@ public class GameManager : MonoBehaviour
     public GameObject enemyThreePrefab;
 
     public GameObject coinPrefab;
+    public GameObject healthPrefab;
 
     public TextMeshProUGUI scoreText;
+    public TextMeshProUGUI healthText;
 
     public AudioClip powerupSound;
     public AudioClip powerdownSound;
@@ -26,6 +27,7 @@ public class GameManager : MonoBehaviour
     public GameObject shieldPrefab;
 
     public int score;
+    public int health;
 
     // Start is called before the first frame update
     void Start()
@@ -36,6 +38,7 @@ public class GameManager : MonoBehaviour
 
         InvokeRepeating("CreateCoin", 8, 20);
         InvokeRepeating("CreateShield", 10, 20);
+        InvokeRepeating("CreateHealth", 5, 10);
     }
 
     // Update is called once per frame
@@ -65,6 +68,11 @@ public class GameManager : MonoBehaviour
     void CreateShield()
     {
         Instantiate(shieldPrefab, new Vector3(Random.Range(-9f, 9f), 6.5f, 0), Quaternion.identity);
+    }
+
+    void CreateHealth()
+    {
+        Instantiate(healthPrefab, new Vector3(Random.Range(-9f, 9f), 6.5f, 0), Quaternion.identity);
     }
 
 
