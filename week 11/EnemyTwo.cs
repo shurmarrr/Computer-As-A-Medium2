@@ -19,4 +19,10 @@ public class EnemyTwo : MonoBehaviour
             Destroy(this.gameObject);
         }
     }
+    public void enemyTwoHit()
+    {
+        FindObjectOfType<ScoreManager>().AddScore(2);
+        Destroy(this.gameObject);
+
+    }
 }

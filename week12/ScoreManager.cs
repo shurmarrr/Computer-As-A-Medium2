@@ -1,4 +1,3 @@
-
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -22,6 +21,7 @@ public class ScoreManager : MonoBehaviour
         score += points;
         scoreText.text = "Score: " + score;
     }
+   
     void Start()
     {
         scoreText.text = "Score: 0";

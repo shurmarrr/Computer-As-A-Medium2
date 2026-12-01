@@ -8,6 +8,9 @@ public class Player : MonoBehaviour
     public AudioSource audioSource;
     public AudioClip coinSound;
 
+    public AudioClip powerUp;
+    public AudioClip powerDown;
+
 
 
     private float playerSpeed;
@@ -32,29 +35,20 @@ public class Player : MonoBehaviour
 
     public void ActivateShield()
     {
-        
-    
+
+
         shieldTimer = 0f;
-        hasShield = true;
+        
         shieldVisual.SetActive(true);
+        hasShield = true;
+        audioSource.PlayOneShot(powerUp);
+
+
+        
+        
 
     }
 
-  
-
-    //Updates text in UI when score is added
-    public class CoinScore : MonoBehaviour
-    {
-        public TextMeshProUGUI scoreText;
-
-        private int score = 0;
-
-        public void CollectCoin()
-        {
-            score++;
-            scoreText.text = "Score: " + score;
-        }
-    }
     //Updates Score in UI when player collides with coin
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -79,15 +73,19 @@ public class Player : MonoBehaviour
 
     void Update()
     {
-        //This function is called every frame; 60 frames/second
         Movement();
         Shooting();
-        shieldTimer += Time.deltaTime;
-
-        if (shieldTimer >= 8f)
+        // calls function 60 times per second 
+        if (hasShield)
         {
-            hasShield = false;
-            shieldVisual.SetActive(false);
+            shieldTimer += Time.deltaTime;
+
+            if (shieldTimer >= 8f)
+            {
+                hasShield = false;
+                shieldVisual.SetActive(false);
+                audioSource.PlayOneShot(powerDown);
+            }
         }
     }
 
