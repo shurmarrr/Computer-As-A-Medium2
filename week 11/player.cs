@@ -33,22 +33,35 @@ public class Player : MonoBehaviour
 
     public float shieldTimer = 0f;
 
-    public void ActivateShield()
-    {
+    public int lives = 3;
+    public TextMeshProUGUI healthText;
 
+    public void ActivateShield()
+    
+    {
 
         shieldTimer = 0f;
         
         shieldVisual.SetActive(true);
         hasShield = true;
         audioSource.PlayOneShot(powerUp);
-
-
-        
-        
-
     }
 
+  
+
+    //Updates text in UI when score is added
+    public class CoinScore : MonoBehaviour
+    {
+        public TextMeshProUGUI scoreText;
+
+        private int score = 0;
+
+        public void CollectCoin()
+        {
+            score++;
+            scoreText.text = "Score: " + score;
+        }
+    }
     //Updates Score in UI when player collides with coin
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -60,13 +73,61 @@ public class Player : MonoBehaviour
             Destroy(other.gameObject);
             
         }
+
+        if (other.CompareTag("Enemy"))
+        {
+            if (hasShield)
+            { 
+                return;
+            }
+
+            LoseLife();
+                Destroy(other.gameObject);
+        }
+
+        if (other.CompareTag("Health"))
+        {
+            if (lives < 3)
+            {
+                lives++;
+                UpdateHealthText();
+                Destroy(other.gameObject);
+            }
+            else
+            {
+                Debug.Log("Health is Full");
+            }
+
+        }
     }
 
-    
+    void LoseLife()
+    {
+        lives--;
+
+        UpdateHealthText();
+
+        if (lives <= 0)
+        {
+            lives = 0;
+            Debug.Log("Game Over!");
+            Destroy(gameObject);
+        }
+    }
+
+    void UpdateHealthText()
+    {
+        healthText.text = "Health: " + lives;
+    }
+
+
+
 
     void Start()
     {
         playerSpeed = 9f;
+        lives = 3;
+        UpdateHealthText();
         //This function is called at the start of the game
         
     }
