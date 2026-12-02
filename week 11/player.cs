@@ -22,7 +22,7 @@ public class Player : MonoBehaviour
 
     //Setting the variable of the lower screen border at -3.1 on the y axis
     private float lowerPlayerLimit = -3.1f;
-    
+
     //Setting the variable of the mid screen border at 1.25 on the y axis
     private float midPlayerLimit = 1.25f;
 
@@ -37,17 +37,17 @@ public class Player : MonoBehaviour
     public TextMeshProUGUI healthText;
 
     public void ActivateShield()
-    
+
     {
 
         shieldTimer = 0f;
-        
+
         shieldVisual.SetActive(true);
         hasShield = true;
         audioSource.PlayOneShot(powerUp);
     }
 
-  
+
 
     //Updates text in UI when score is added
     public class CoinScore : MonoBehaviour
@@ -71,18 +71,34 @@ public class Player : MonoBehaviour
             ScoreManager.Instance.AddScore(1);
             audioSource.PlayOneShot(coinSound);
             Destroy(other.gameObject);
-            
+
         }
 
-        if (other.CompareTag("Enemy"))
+        if (other.CompareTag("EnemyOne"))
         {
             if (hasShield)
-            { 
+            {
+                Destroy(other.gameObject);
                 return;
             }
-
-            LoseLife();
+            else
+            {
+                LoseLife();
+            }
+            
+        }
+        if (other.CompareTag("EnemyTwo"))
+        {
+            if (hasShield)
+            {
                 Destroy(other.gameObject);
+                return;
+            }
+            else
+            {
+                LoseLife();
+            }
+            
         }
 
         if (other.CompareTag("Health"))
@@ -95,9 +111,10 @@ public class Player : MonoBehaviour
             }
             else
             {
+                Destroy(other.gameObject);
                 Debug.Log("Health is Full");
             }
-
+            
         }
     }
 
@@ -111,7 +128,7 @@ public class Player : MonoBehaviour
         {
             lives = 0;
             Debug.Log("Game Over!");
-            Destroy(gameObject);
+            Destroy(this.gameObject);
         }
     }
 
@@ -129,7 +146,7 @@ public class Player : MonoBehaviour
         lives = 3;
         UpdateHealthText();
         //This function is called at the start of the game
-        
+
     }
 
     void Update()
@@ -153,7 +170,7 @@ public class Player : MonoBehaviour
     void Shooting()
     {
         //if the player presses the SPACE key, create a projectile
-        if(Input.GetKeyDown(KeyCode.Space))
+        if (Input.GetKeyDown(KeyCode.Space))
         {
             Instantiate(bulletPrefab, transform.position + new Vector3(0, 1, 0), Quaternion.identity);
         }
@@ -167,17 +184,17 @@ public class Player : MonoBehaviour
         //Move the player
         transform.Translate(new Vector3(horizontalInput, verticalInput, 0) * Time.deltaTime * playerSpeed);
         //Player leaves the screen horizontally
-        if(transform.position.x > horizontalScreenLimit || transform.position.x <= -horizontalScreenLimit)
+        if (transform.position.x > horizontalScreenLimit || transform.position.x <= -horizontalScreenLimit)
         {
             transform.position = new Vector3(transform.position.x * -1, transform.position.y, 0);
         }
         //Player is stopped at the bottom of the screen
-        if(transform.position.y < lowerPlayerLimit)
+        if (transform.position.y < lowerPlayerLimit)
         {
             transform.position = new Vector3(transform.position.x, -3, 0);
         }
         //If the player passes 1.25 on the y axis, there are set back to 1. Preventing them from moving higher than halfwya on the screen
-        if(transform.position.y > midPlayerLimit)
+        if (transform.position.y > midPlayerLimit)
         {
             transform.position = new Vector3(transform.position.x, 1, 0);
         }
