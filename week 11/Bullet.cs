@@ -7,7 +7,8 @@ public class Bullet : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        transform.localScale = new Vector3(3f, 3f, 0.2f);
+
     }
 
     // Update is called once per frame
@@ -19,7 +20,7 @@ public class Bullet : MonoBehaviour
             Destroy(this.gameObject);
         }
     }
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("EnemyOne"))
         {
