@@ -38,7 +38,7 @@ public class GameManager : MonoBehaviour
 
         InvokeRepeating("CreateCoin", 8, 20);
         InvokeRepeating("CreateShield", 10, 20);
-        InvokeRepeating("CreateHealth", 5, 10);
+        InvokeRepeating("CreateHealth", 15, 20);
     }
 
     // Update is called once per frame
