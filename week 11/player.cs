@@ -159,13 +159,21 @@ public class Player : MonoBehaviour
     }
 
     void Shooting()
-    {
-        //if the player presses the SPACE key, create a projectile
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            Instantiate(bulletPrefab, transform.position + new Vector3(0, 1, 0), Quaternion.identity);
-        }
-    }
+ {
+     //if the player presses the SPACE key, create a projectile
+     if (Input.GetKeyDown(KeyCode.Space))
+     {
+         if (hasShield)
+         {
+             Instantiate(bulletPrefab, transform.position + new Vector3(1, 1, 0), Quaternion.identity);
+             Instantiate(bulletPrefab, transform.position + new Vector3(-1, 1, 0), Quaternion.identity);
+         }
+         else
+         {
+             Instantiate(bulletPrefab, transform.position + new Vector3(0, 1, 0), Quaternion.identity);
+         }
+     }
+ }
 
     void Movement()
     {
