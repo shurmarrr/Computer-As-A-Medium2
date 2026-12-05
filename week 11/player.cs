@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 using TMPro;
 using UnityEngine;
 
@@ -49,19 +50,8 @@ public class Player : MonoBehaviour
 
 
 
-    //Updates text in UI when score is added
-    public class CoinScore : MonoBehaviour
-    {
-        public TextMeshProUGUI scoreText;
-
-        private int score = 0;
-
-        public void CollectCoin()
-        {
-            score++;
-            scoreText.text = "Score: " + score;
-        }
-    }
+  
+    
     //Updates Score in UI when player collides with coin
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -79,6 +69,7 @@ public class Player : MonoBehaviour
             if (hasShield)
             {
                 Destroy(other.gameObject);
+                ScoreManager.Instance.AddScore(1);
                 return;
             }
             else
@@ -92,6 +83,7 @@ public class Player : MonoBehaviour
             if (hasShield)
             {
                 Destroy(other.gameObject);
+                ScoreManager.Instance.AddScore(1);
                 return;
             }
             else
@@ -126,9 +118,8 @@ public class Player : MonoBehaviour
 
         if (lives <= 0)
         {
-            lives = 0;
-            Debug.Log("Game Over!");
-            Destroy(this.gameObject);
+          lives = 0;
+          SceneManager.LoadScene("failScene");
         }
     }
 
