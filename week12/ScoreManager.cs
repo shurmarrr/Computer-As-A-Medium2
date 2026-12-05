@@ -22,7 +22,7 @@ public class ScoreManager : MonoBehaviour
         score += points;
         scoreText.text = "Score: " + score;
 
-        if (score >= 15)
+        if (score >= 35)
         {
             SceneManager.LoadScene("victoryScreen");
         }
