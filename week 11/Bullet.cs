@@ -25,16 +25,19 @@ public class Bullet : MonoBehaviour
         if (other.CompareTag("EnemyOne"))
         {
             other.GetComponent<Enemy>().enemyOneHit();
+            Destroy(this.gameObject);
         }
         if (other.CompareTag("EnemyTwo"))
         {
             other.GetComponent<EnemyTwo>().enemyTwoHit();
+            Destroy(this.gameObject);
         }
         if (other.CompareTag("EnemyThree"))
         {
             other.GetComponent<EnemyThree>().enemyThreeHit();
+            Destroy(this.gameObject);
         }
-
+       
 
     }
 }
