@@ -1,0 +1,7 @@
+# Name: Shurmarr Bailey
+
+# Modifications I made to the game were implementing the start, victory, fail scenes, destroying bullets once it collides with other planes (it used to continue until out of frame. If the player has a shield, colliding with an enemey destroys the enemey, also if the player has the shield powerup they shoot two bullets instead of one. I also added the friendly plane, in which the player loses points for shooting. I also designed the win condition, takingthe player to the victory screen if they score enough points.
+
+# The biggest challenge when working on this project was learning everything on the fly, especially when I encounted a problem considering collision. For exameple,  while the bullet was still a 3d mesh with a capsule collider, the plane which was a sprite with a 2d collider couldnt interact with it. Also learning things like OnTriggerEnter2D is unique to sprites, and OnTriggerEnter is unique to 3d meshes.
+
+# I more than likely wont continue to work on the game, however I am grateful for how much I've learned while working on it.

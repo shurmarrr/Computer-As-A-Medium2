@@ -18,4 +18,11 @@ public class EnemyThree: MonoBehaviour
 			Destroy(this.gameObject);
 		}
 	}
+
+    public void enemyThreeHit()
+    {
+        FindObjectOfType<ScoreManager>().AddScore(-4);
+        Destroy(this.gameObject);
+
+    }
 }
