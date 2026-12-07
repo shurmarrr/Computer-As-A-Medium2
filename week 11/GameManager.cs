@@ -17,13 +17,9 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI scoreText;
     public TextMeshProUGUI healthText;
 
-    public AudioClip powerupSound;
-    public AudioClip powerdownSound;
     public GameObject audioPlayer;
 
     public GameObject bulletPrefab;
-    public GameObject explosionPrefab;
-    public GameObject thrusterPrefab;
     public GameObject shieldPrefab;
 
     public int score;
@@ -81,4 +77,5 @@ public class GameManager : MonoBehaviour
     {
         score = score + earnedScore;
     }
+
 }
