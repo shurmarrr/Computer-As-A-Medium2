@@ -12,7 +12,8 @@ public class Player : MonoBehaviour
     public AudioClip powerUp;
     public AudioClip powerDown;
 
-
+    public AudioClip bulletSound;
+    public AudioClip gainLife;
 
     private float playerSpeed;
     private float horizontalInput;
@@ -100,6 +101,7 @@ public class Player : MonoBehaviour
                 lives++;
                 UpdateHealthText();
                 Destroy(other.gameObject);
+                audioSource.PlayOneShot(gainLife);
             }
             else
             {
@@ -159,21 +161,25 @@ public class Player : MonoBehaviour
     }
 
     void Shooting()
- {
-     //if the player presses the SPACE key, create a projectile
-     if (Input.GetKeyDown(KeyCode.Space))
-     {
-         if (hasShield)
-         {
-             Instantiate(bulletPrefab, transform.position + new Vector3(1, 1, 0), Quaternion.identity);
-             Instantiate(bulletPrefab, transform.position + new Vector3(-1, 1, 0), Quaternion.identity);
-         }
-         else
-         {
-             Instantiate(bulletPrefab, transform.position + new Vector3(0, 1, 0), Quaternion.identity);
-         }
-     }
- }
+    {
+        //if the player presses the SPACE key, create a projectile
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            if (hasShield)
+            {
+                Instantiate(bulletPrefab, transform.position + new Vector3(1, 1, 0), Quaternion.identity);
+                Instantiate(bulletPrefab, transform.position + new Vector3(-1, 1, 0), Quaternion.identity);
+                audioSource.PlayOneShot(bulletSound);
+                audioSource.PlayOneShot(bulletSound);
+            }
+            else
+            {
+                Instantiate(bulletPrefab, transform.position + new Vector3(0, 1, 0), Quaternion.identity);
+                audioSource.PlayOneShot(bulletSound);
+            }
+
+        }
+    }
 
     void Movement()
     {
